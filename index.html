@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1e3a5f">
+  <meta name="robots" content="index, follow">
+  <title>회원가입 신청 · 디지털자산 투자자 연합회</title>
+  <meta name="description" content="디지털자산 투자자 연합회 온라인 회원가입 신청. 가입비·회비 없이 1분 안에 신청할 수 있습니다.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <span class="brand-eyebrow">비영리 단체</span>
+      <h1 class="site-title" data-org-name>디지털자산 투자자 연합회</h1>
+      <p class="site-lead">디지털자산 투자자의 권익 보호와 제도 개선을 위한 비영리 단체 · 가입비·회비 없음</p>
+    </div>
+  </header>
+
+  <main>
+    <div class="wrap">
+      <noscript>
+        <div class="notice" style="display:block">회원가입 신청은 JavaScript가 필요합니다. 브라우저 설정에서 JavaScript를 켜 주세요.</div>
+      </noscript>
+
+      <form id="apply-form" novalidate autocomplete="on" hidden>
+        <section class="card" aria-labelledby="sec-info">
+          <h2 class="card-title" id="sec-info"><span class="num">1</span>기본 정보</h2>
+          <p class="card-desc">가입신청서에 기재될 정보입니다. 정확하게 입력해 주세요.</p>
+
+          <div class="form-grid">
+            <div class="field">
+              <label for="name">성명 <span class="req" aria-hidden="true">*</span></label>
+              <input class="input" id="name" name="name" type="text" maxlength="50"
+                     autocomplete="name" placeholder="홍길동" required aria-describedby="err-name">
+              <p class="field-error" id="err-name" role="alert"></p>
+            </div>
+
+            <div class="field">
+              <label for="birth">생년월일 <span class="req" aria-hidden="true">*</span></label>
+              <input class="input" id="birth" name="birth" type="date" required aria-describedby="err-birth">
+              <p class="field-error" id="err-birth" role="alert"></p>
+            </div>
+
+            <div class="field">
+              <label for="address">주소 <span class="req" aria-hidden="true">*</span></label>
+              <input class="input" id="address" name="address" type="text" maxlength="200"
+                     autocomplete="street-address" placeholder="서울특별시 강남구 …" required aria-describedby="err-address">
+              <p class="field-error" id="err-address" role="alert"></p>
+            </div>
+
+            <div class="field">
+              <label for="phone">연락처 <span class="req" aria-hidden="true">*</span></label>
+              <input class="input" id="phone" name="phone" type="tel" inputmode="numeric" maxlength="13"
+                     autocomplete="tel" placeholder="010-0000-0000" required aria-describedby="err-phone">
+              <p class="field-hint">휴대폰 번호를 입력하면 하이픈이 자동으로 들어갑니다.</p>
+              <p class="field-error" id="err-phone" role="alert"></p>
+            </div>
+
+            <div class="field">
+              <label for="email">이메일 <span class="req" aria-hidden="true">*</span></label>
+              <input class="input" id="email" name="email" type="email" maxlength="120"
+                     autocomplete="email" inputmode="email" placeholder="name@example.com" required aria-describedby="err-email">
+              <p class="field-error" id="err-email" role="alert"></p>
+            </div>
+          </div>
+        </section>
+
+        <section class="card" aria-labelledby="sec-agree">
+          <h2 class="card-title" id="sec-agree"><span class="num">2</span>회칙 및 개인정보 동의</h2>
+
+          <div class="agree-block">
+            <div class="checkline">
+              <input type="checkbox" id="agree-terms" name="agree_terms" required aria-describedby="err-terms">
+              <label for="agree-terms">
+                <a href="rules.html" target="_blank" rel="noopener">회칙</a>을 읽고 동의합니다.
+                <span class="req" aria-hidden="true">*</span>
+              </label>
+            </div>
+            <p class="field-error" id="err-terms" role="alert"></p>
+
+            <div class="checkline" style="padding-bottom:0">
+              <div>
+                <span class="field-label">개인정보 수집·이용 동의 <span class="req" aria-hidden="true">*</span></span>
+                <div class="radio-row" role="radiogroup" aria-label="개인정보 수집·이용 동의">
+                  <label class="radio-card">
+                    <input type="radio" name="privacy" value="agree" id="privacy-agree">
+                    동의함
+                  </label>
+                  <label class="radio-card">
+                    <input type="radio" name="privacy" value="disagree" id="privacy-disagree">
+                    동의하지 않음
+                  </label>
+                </div>
+              </div>
+            </div>
+            <p class="field-error" id="err-privacy" role="alert"></p>
+
+            <table class="privacy-table">
+              <caption class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">개인정보 수집·이용 안내</caption>
+              <tbody>
+                <tr>
+                  <th scope="row">목적</th>
+                  <td>회원 가입·자격 관리, 총회 및 사업 안내, 법령상 의무 이행</td>
+                </tr>
+                <tr>
+                  <th scope="row">항목</th>
+                  <td>성명, 생년월일, 주소, 연락처, 전자우편, 회원 가입·탈퇴 및 의결 참여 기록</td>
+                </tr>
+                <tr>
+                  <th scope="row">기간</th>
+                  <td>회원 탈퇴 후 목적 달성 및 관계 법령상 보존기간까지</td>
+                </tr>
+                <tr>
+                  <th scope="row">거부 권리</th>
+                  <td>동의를 거부할 수 있으나, 거부 시 가입이 불가합니다.</td>
+                </tr>
+              </tbody>
+            </table>
+
+            <div class="notice" id="privacy-decline-notice" role="status" hidden>
+              개인정보 수집·이용에 동의하지 않으면 가입 신청을 할 수 없습니다.
+            </div>
+          </div>
+        </section>
+
+        <section class="card" aria-labelledby="sec-sign">
+          <h2 class="card-title" id="sec-sign"><span class="num">3</span>전자서명</h2>
+          <p class="card-desc">아래 칸에 손가락 또는 마우스로 서명해 주세요. 서명은 가입신청서 PDF에 그대로 표시됩니다.</p>
+
+          <div class="signature-head" style="margin-top:16px">
+            <span class="field-label">서명 <span class="req" aria-hidden="true">*</span></span>
+            <button type="button" class="btn-clear" id="sig-clear">지우기</button>
+          </div>
+
+          <div class="sig-pad" id="sig-pad">
+            <canvas id="sig-canvas" aria-label="전자서명 입력란" role="img"></canvas>
+            <div class="sig-placeholder" id="sig-placeholder">여기에 서명해 주세요</div>
+          </div>
+          <p class="field-error" id="err-signature" role="alert"></p>
+        </section>
+
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary btn-block" id="submit-btn">가입 신청서 제출</button>
+          <p class="form-foot">제출과 동시에 전자서명이 포함된 가입신청서가 생성·보관됩니다.</p>
+          <div class="submit-status" id="submit-status" role="status" aria-live="polite"></div>
+        </div>
+      </form>
+
+      <section class="card success-card" id="success-view" hidden aria-live="polite">
+        <div class="success-icon" aria-hidden="true">✓</div>
+        <h2>가입 신청이 접수되었습니다</h2>
+        <p>운영위원회 승인 후 정회원으로 등록됩니다.<br>아래 버튼으로 본인 사본 PDF를 내려받아 보관해 주세요.</p>
+        <div class="doc-id" id="doc-id"></div>
+        <div class="success-actions">
+          <a class="btn btn-primary btn-block" id="download-btn" href="#" download>본인 사본 PDF 다운로드</a>
+          <a class="btn btn-ghost btn-block" href="./">새 신청서 작성</a>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script defer src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/@pdf-lib/fontkit@1.1.1/dist/fontkit.umd.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+  <script defer src="app.js"></script>
+</body>
+</html>
