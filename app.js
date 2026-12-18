@@ -70,12 +70,30 @@ const FIELD_MAP = {
   signature: { input: '#sig-canvas', error: 'err-signature' }
 };
 
+const FIELD_LABELS = {
+  name: '성명',
+  birth: '생년월일',
+  address: '주소',
+  phone: '연락처',
+  email: '이메일',
+  terms: '회칙 동의',
+  privacy: '개인정보 동의',
+  signature: '전자서명'
+};
+
 const state = {
   submitting: false,
   privacyDisagree: false,
+  triedSubmit: false,
   pdfUrl: null,
   data: null
 };
+
+function fieldTarget(key) {
+  if (key === 'privacy') return document.querySelector('#privacy-agree');
+  if (key === 'signature') return document.querySelector('#sig-pad');
+  return FIELD_MAP[key]?.input ? document.querySelector(FIELD_MAP[key].input) : null;
+}
 
 function setFieldError(key, message) {
   const map = FIELD_MAP[key];
@@ -84,6 +102,9 @@ function setFieldError(key, message) {
   if (errEl) {
     errEl.textContent = message || '';
     errEl.classList.toggle('show', Boolean(message));
+  }
+  if (key === 'privacy') {
+    document.querySelector('.radio-row')?.classList.toggle('invalid', Boolean(message));
   }
   if (map.input) {
     const input = document.querySelector(map.input);
@@ -103,6 +124,41 @@ function setStatus(kind, message) {
   if (!el) return;
   el.className = 'submit-status' + (message ? ' show ' + kind : '');
   el.textContent = message || '';
+}
+
+function showErrorSummary(errors) {
+  const el = $('#submit-status');
+  if (!el) return;
+  el.textContent = '';
+  if (!errors || !errors.length) {
+    el.className = 'submit-status';
+    return;
+  }
+  el.className = 'submit-status show error';
+
+  const title = document.createElement('div');
+  title.textContent = `아래 항목을 확인해 주세요 (${errors.length}건)`;
+  el.appendChild(title);
+
+  const list = document.createElement('ul');
+  errors.forEach(([key, message]) => {
+    const li = document.createElement('li');
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'err-jump';
+    btn.textContent = `${FIELD_LABELS[key] || key} — ${message}`;
+    btn.addEventListener('click', () => {
+      const target = fieldTarget(key);
+      if (!target) return;
+      target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      if (target.focus && target.tagName !== 'CANVAS') {
+        try { target.focus({ preventScroll: true }); } catch (_) { /* noop */ }
+      }
+    });
+    li.appendChild(btn);
+    list.appendChild(li);
+  });
+  el.appendChild(list);
 }
 
 function syncSubmitEnabled() {
@@ -622,7 +678,8 @@ function readForm() {
   };
 }
 
-function validate(data) {
+function validate(data, options = {}) {
+  const silent = Boolean(options.silent);
   clearAllErrors();
   const errors = [];
 
@@ -666,10 +723,10 @@ function validate(data) {
   if (data.signatureEmpty) errors.push(['signature', '서명을 입력해 주세요.']);
 
   errors.forEach(([key, message]) => setFieldError(key, message));
+  showErrorSummary(errors);
 
-  if (errors.length) {
-    const first = errors[0][0];
-    const target = FIELD_MAP[first].input ? document.querySelector(FIELD_MAP[first].input) : $('#sig-pad');
+  if (errors.length && !silent) {
+    const target = fieldTarget(errors[0][0]);
     if (target) {
       target.scrollIntoView({ behavior: 'smooth', block: 'center' });
       if (target.focus && target.tagName !== 'CANVAS') {
@@ -681,12 +738,18 @@ function validate(data) {
   return errors.length === 0;
 }
 
+function revalidateIfNeeded() {
+  if (!state.triedSubmit) return;
+  validate(readForm(), { silent: true });
+}
+
 /* ── 제출 ─────────────────────────────────────────────────── */
 async function handleSubmit(event) {
   event.preventDefault();
   if (state.submitting) return;
 
   setStatus('', '');
+  state.triedSubmit = true;
   const data = readForm();
   if (!validate(data)) return;
 
@@ -852,8 +915,8 @@ function init() {
 
   SignaturePad.init({
     onChange: () => {
-      if (!$('#sig-pad')?.classList.contains('has-ink')) return;
-      setFieldError('signature', '');
+      if ($('#sig-pad')?.classList.contains('has-ink')) setFieldError('signature', '');
+      revalidateIfNeeded();
     }
   });
 
@@ -893,6 +956,8 @@ function init() {
   $('#sig-clear')?.addEventListener('click', () => SignaturePad.clear());
 
   form?.addEventListener('submit', handleSubmit);
+  form?.addEventListener('input', revalidateIfNeeded);
+  form?.addEventListener('change', revalidateIfNeeded);
 
   window.addEventListener('beforeunload', () => {
     if (state.pdfUrl) URL.revokeObjectURL(state.pdfUrl);

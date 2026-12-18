@@ -194,10 +194,12 @@ main { padding: 24px 0 56px; }
 .field-error.show { display: block; }
 
 .field-hint {
-  margin: 6px 0 0;
-  color: var(--muted);
-  font-size: 12.5px;
+  margin: 8px 0 0;
+  font-size: 13px;
+  color: #5b6675;
 }
+
+.field-hint strong { color: var(--navy); }
 
 /* ── 동의 ───────────────────────────────────────────── */
 .agree-block { margin-top: 20px; }
@@ -246,20 +248,40 @@ main { padding: 24px 0 56px; }
 }
 
 .radio-card input {
-  position: absolute;
-  opacity: 0;
-  pointer-events: none;
+  position: static;
+  opacity: 1;
+  pointer-events: auto;
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  accent-color: var(--navy);
+  flex: none;
 }
 
 .radio-card:has(input:checked) {
   border-color: var(--navy);
-  background: var(--navy-soft);
-  color: var(--navy);
-  box-shadow: inset 0 0 0 1px var(--navy);
+  background: var(--navy);
+  color: #fff;
+  box-shadow: 0 0 0 3px rgba(30, 58, 95, 0.18);
+}
+
+.radio-card:has(input:checked) input {
+  accent-color: #fff;
+}
+
+.radio-card:has(input[value="disagree"]:checked) {
+  background: #fff;
+  border-color: #b42318;
+  color: #b42318;
 }
 
 .radio-card:has(input:focus-visible) {
   box-shadow: 0 0 0 3px rgba(30, 58, 95, 0.18);
+}
+
+.radio-row.invalid .radio-card {
+  border-color: #b42318;
+  background: #fff5f4;
 }
 
 .notice {
@@ -450,6 +472,22 @@ main { padding: 24px 0 56px; }
   background: var(--navy-soft);
   border: 1px solid #cfddea;
   color: var(--navy);
+}
+
+#submit-status.error ul {
+  margin: 8px 0 0;
+  padding-left: 18px;
+}
+
+.err-jump {
+  background: none;
+  border: 0;
+  padding: 2px 0;
+  color: #8c1d18;
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+  text-align: left;
 }
 
 /* ── 완료 화면 ───────────────────────────────────────── */
@@ -853,3 +891,15 @@ main { padding: 24px 0 56px; }
   .site-header, .rules-actions, .btn, .form-actions { display: none !important; }
   .card { box-shadow: none; border-color: #bbb; }
 }
+
+/* ── 공통 상단 바 ───────────────────────────────────── */
+.topnav{background:#fff;border-bottom:1px solid var(--line, #e3e8ef);position:sticky;top:0;z-index:50}
+.topnav-inner{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:52px}
+.topnav-brand{display:flex;align-items:center;gap:8px;font-weight:800;font-size:15px;color:var(--navy);text-decoration:none}
+.topnav-brand img{width:28px;height:28px;object-fit:contain}
+.topnav-links{display:flex;gap:4px}
+.topnav-links a{padding:8px 10px;border-radius:8px;font-size:14px;font-weight:700;color:#3a4552;text-decoration:none}
+.topnav-links a:hover{background:var(--navy-soft, #eef3f9);color:var(--navy)}
+.topnav-links a[aria-current=page]{color:var(--navy);background:var(--navy-soft, #eef3f9)}
+@media (max-width:520px){.topnav-brand span,.topnav-brand{font-size:13.5px}.topnav-links a{padding:7px 8px;font-size:13px}}
+@media print{.topnav{display:none !important}}
