@@ -1,5 +1,5 @@
 /* ============================================================
-   디지털자산 투자자 연합회 — 회원가입 신청 페이지
+   디지털자산 투자자 협회 — 회원가입 신청 페이지
    정적 사이트 / 빌드 도구 없음
    ============================================================ */
 'use strict';
@@ -8,7 +8,7 @@
 const CONFIG = {
   SUPABASE_URL: 'https://jcuuvazpexyinjjruplc.supabase.co',
   SUPABASE_ANON_KEY: 'sb_publishable_mRNYq6Yq9UaYT3bydRhG1w_6wswYTd4',
-  ORG_NAME: '디지털자산 투자자 연합회',
+  ORG_NAME: '디지털자산 투자자 협회',
   BUCKET: 'dai-applications',
   TEMPLATE_URL: 'form-template.pdf',
   FONT_REGULAR_URL: 'fonts/NanumGothic-Regular.ttf',
@@ -127,7 +127,7 @@ function setStatus(kind, message) {
 }
 
 function showErrorSummary(errors) {
-  const el = $('#submit-status');
+  const el = $('#error-summary');
   if (!el) return;
   el.textContent = '';
   if (!errors || !errors.length) {
@@ -739,6 +739,7 @@ function validate(data, options = {}) {
 }
 
 function revalidateIfNeeded() {
+  if (state.submitting) return;
   if (!state.triedSubmit) return;
   validate(readForm(), { silent: true });
 }
@@ -832,6 +833,7 @@ async function handleSubmit(event) {
     showSuccess(id, pdfBlob, data.name);
   } catch (err) {
     console.error('[apply] submit failed:', err && err.message ? err.message : err);
+    if (err && err.isDuplicate) setFieldError('phone', '이미 같은 연락처로 신청되어 있습니다.');
     setStatus('error', friendlyError(err));
   } finally {
     setSubmitting(false);

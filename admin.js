@@ -1,12 +1,12 @@
 /* ============================================================
-   디지털자산 투자자 연합회 — 관리자 페이지
+   디지털자산 투자자 협회 — 관리자 페이지
    ============================================================ */
 'use strict';
 
 const CONFIG = {
   SUPABASE_URL: 'https://jcuuvazpexyinjjruplc.supabase.co',
   SUPABASE_ANON_KEY: 'sb_publishable_mRNYq6Yq9UaYT3bydRhG1w_6wswYTd4',
-  ORG_NAME: '디지털자산 투자자 연합회',
+  ORG_NAME: '디지털자산 투자자 협회',
   BUCKET: 'dai-applications'
 };
 

@@ -6,20 +6,20 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#1e3a5f">
   <meta name="robots" content="index, follow">
-  <title>회원가입 신청 · 디지털자산 투자자 연합회</title>
-  <meta name="description" content="디지털자산 투자자 연합회 온라인 회원가입 신청. 가입비·회비 없이 1분 안에 신청할 수 있습니다.">
+  <title>회원가입 신청 · 디지털자산 투자자 협회</title>
+  <meta name="description" content="디지털자산 투자자 협회 온라인 회원가입 신청. 가입비·회비 없이 1분 안에 신청할 수 있습니다.">
   <link rel="canonical" href="https://kdaia.kr/join">
   <link rel="icon" href="favicon.ico" sizes="any">
   <link rel="apple-touch-icon" href="assets/icon-180.png">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <nav class="topnav" aria-label="사이트 메뉴"><div class="wrap topnav-inner"><a class="topnav-brand" href="./"><img src="assets/mark.png" alt="" width="28" height="28">디지털자산 투자자 연합회</a><div class="topnav-links"><a href="./">← 홈</a><a href="rules">회칙</a><a href="join" aria-current="page">가입 신청</a></div></div></nav>
+  <nav class="topnav" aria-label="사이트 메뉴"><div class="wrap topnav-inner"><a class="topnav-brand" href="./"><img src="assets/mark.png" alt="" width="28" height="28">디지털자산 투자자 협회</a><div class="topnav-links"><a href="./">← 홈</a><a href="rules">회칙</a><a href="join" aria-current="page">가입 신청</a></div></div></nav>
   <header class="site-header">
     <div class="wrap">
       <a href="./" style="color:inherit; text-decoration:none">
         <span class="brand-eyebrow">비영리 단체</span>
-        <h1 class="site-title" data-org-name>디지털자산 투자자 연합회</h1>
+        <h1 class="site-title" data-org-name>디지털자산 투자자 협회</h1>
         <p class="site-lead">디지털자산 투자자의 권익 보호와 제도 개선을 위한 비영리 단체 · 가입비·회비 없음</p>
       </a>
     </div>
@@ -100,7 +100,7 @@
                     동의하지 않음
                   </label>
                 </div>
-                <p class="field-hint" id="privacy-hint">※ <strong>‘동의함’</strong>을 눌러야 가입 신청을 할 수 있습니다.</p>
+                <p class="privacy-hint" id="privacy-hint">※ <strong>‘동의함’</strong>을 눌러야 가입 신청을 할 수 있습니다.</p>
               </div>
             </div>
             <p class="field-error" id="err-privacy" role="alert"></p>
@@ -152,6 +152,7 @@
         <div class="form-actions">
           <button type="submit" class="btn btn-primary btn-block" id="submit-btn">가입 신청서 제출</button>
           <p class="form-foot">제출과 동시에 전자서명이 포함된 가입신청서가 생성·보관됩니다.</p>
+          <div class="submit-status" id="error-summary" role="alert" aria-live="polite"></div>
           <div class="submit-status" id="submit-status" role="status" aria-live="polite"></div>
         </div>
       </form>
